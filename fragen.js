@@ -1,0 +1,66 @@
+const QUESTIONS = [
+  {id:'g1', topic:'Grundlagen', type:'card', q:'Welche 6 Hauptgruppen gibt es nach DIN 8580?', a:'Urformen, Umformen, Trennen, Fügen, Beschichten und Stoffeigenschaften ändern.'},
+  {id:'g2', topic:'Grundlagen', type:'quiz', q:'Wonach richtet sich die Wahl eines Fertigungsverfahrens?', options:['Nur nach den Werkzeugkosten','Werkstoff, Form/Größe, Toleranzen, Oberfläche, Stückzahl und betrieblichen Gegebenheiten','Nur nach der Stückzahl','Nur nach dem Werkstoff'], correct:1, explain:'Die Auswahl hängt immer von mehreren technischen und wirtschaftlichen Anforderungen ab.'},
+  {id:'g3', topic:'Grundlagen', type:'card', q:'Was bedeutet Urformen?', a:'Herstellen eines festen Körpers aus formlosem Stoff, z. B. durch Gießen oder Sintern.'},
+  {id:'g4', topic:'Grundlagen', type:'card', q:'Was bedeutet Umformen?', a:'Gezielte plastische Formänderung. Volumen, Masse und Zusammenhalt bleiben erhalten.'},
+  {id:'g5', topic:'Grundlagen', type:'quiz', q:'Welches Verfahren gehört zur Hauptgruppe Trennen?', options:['Druckgießen','Tiefziehen','Drehen','Kleben'], correct:2, explain:'Drehen ist ein spanendes Trennverfahren.'},
+
+  {id:'w1', topic:'Werkstoffherstellung', type:'card', q:'Welche zwei Verfahren zur Herstellung von Roheisen sind besonders wichtig?', a:'Hochofenprozess und Direktreduktion.'},
+  {id:'w2', topic:'Werkstoffherstellung', type:'quiz', q:'Warum ist Roheisen spröde?', options:['Wegen zu wenig Kohlenstoff','Wegen hohem Kohlenstoffgehalt','Wegen zu niedriger Temperatur','Wegen Aluminiumanteilen'], correct:1, explain:'Roheisen besitzt einen hohen Kohlenstoffgehalt und ist deshalb spröde bzw. nicht schmiedbar.'},
+  {id:'w3', topic:'Werkstoffherstellung', type:'card', q:'Was passiert im Sauerstoffblaskonverter?', a:'Roheisen wird mit reinem Sauerstoff gefrischt. Der Kohlenstoffgehalt sinkt, Stahl entsteht.'},
+  {id:'w4', topic:'Werkstoffherstellung', type:'card', q:'Warum ist wasserstoffbasierte Direktreduktion nur dann wirklich CO₂-arm?', a:'Weil der Wasserstoff selbst grün bzw. CO₂-arm hergestellt sein muss.'},
+  {id:'w5', topic:'Werkstoffherstellung', type:'quiz', q:'Welche Aussage zur Aluminiumherstellung ist richtig?', options:['Aluminium wird ohne Strom hergestellt','Primäraluminium benötigt sehr viel elektrische Energie','Aluminium kann nicht recycelt werden','Aluminium entsteht direkt im Hochofen'], correct:1, explain:'Die Schmelzflusselektrolyse benötigt sehr viel elektrische Energie. Recycling ist daher besonders vorteilhaft.'},
+
+  {id:'gi1', topic:'Gießen', type:'card', q:'Unterschied verlorene Form und Dauerform?', a:'Verlorene Form wird nach dem Guss zerstört. Dauerform kann mehrfach verwendet werden.'},
+  {id:'gi2', topic:'Gießen', type:'card', q:'Welche drei Schrumpf-/Schwindungsbereiche treten beim Abkühlen auf?', a:'Flüssige Schrumpfung, Erstarrungsschrumpfung und feste Schwindung.'},
+  {id:'gi3', topic:'Gießen', type:'quiz', q:'Wozu dient ein Speiser?', options:['Zum Erwärmen des Modells','Zum Ausgleich der Erstarrungsschrumpfung','Zum Entfernen der Form','Zum Erhöhen der Schnittgeschwindigkeit'], correct:1, explain:'Der Speiser versorgt das Bauteil während der Erstarrung mit Schmelze.'},
+  {id:'gi4', topic:'Gießen', type:'card', q:'Was muss ein Modell beim Sandguss berücksichtigen?', a:'Schwindmaß, Bearbeitungsaufmaß, Aushebeschrägen, Teilungsebene und ggf. Kernmarken.'},
+  {id:'gi5', topic:'Gießen', type:'quiz', q:'Was ist typisch für das Maskenformverfahren?', options:['Verlorenes Styropormodell','Erwärmtes Modell und harzgebundener Sand, der zur Maske aushärtet','Dauerform aus Stahl ohne Sand','Pulver wird gesintert'], correct:1, explain:'Beim Maskenformen wird Croning-Sand auf ein erhitztes Modell aufgebracht und härtet als dünne Schale aus.'},
+  {id:'gi6', topic:'Gießen', type:'card', q:'Was ist typisch für Vakuumformen?', a:'Dauermodell mit Folie und Unterdruck. Hoher Modellaufwand, aber gute Formabbildung.'},
+  {id:'gi7', topic:'Gießen', type:'card', q:'Was ist typisch für Feingießen?', a:'Verlorenes Wachsmodell, keramische Form, hohe Genauigkeit, gut für komplexe Bauteile.'},
+  {id:'gi8', topic:'Gießen', type:'card', q:'Was ist typisch für Vollformgießen?', a:'Verlorenes Styropormodell bleibt in der Form und verdampft beim Abguss.'},
+  {id:'gi9', topic:'Gießen', type:'quiz', q:'Welcher Vorteil gehört zum Vollformgießen?', options:['Keine Kerne notwendig','Nur einfache Geometrien möglich','Modell wird immer wieder verwendet','Nur Stahl möglich'], correct:0, explain:'Komplexe Geometrien und Hinterschneidungen sind möglich, oft ohne Kerne.'},
+
+  {id:'d1', topic:'Dauerformen', type:'card', q:'Welche Vorteile haben Dauerformen gegenüber verlorenen Formen?', a:'Höhere Genauigkeit, bessere Oberfläche, bessere Reproduzierbarkeit, kürzere Taktzeiten und feineres Gefüge.'},
+  {id:'d2', topic:'Dauerformen', type:'card', q:'Nachteil von Dauerformen?', a:'Hohe Werkzeug-/Formkosten. Wirtschaftlich vor allem bei größeren Stückzahlen.'},
+  {id:'d3', topic:'Dauerformen', type:'quiz', q:'Welche zwei Druckgussverfahren gibt es?', options:['Sand- und Kokillendruckguss','Warmkammer und Kaltkammer','Schwerkraft und Feinguss','Festphase und Flüssigphase'], correct:1, explain:'Druckguss wird in Warmkammer- und Kaltkammerverfahren unterschieden.'},
+  {id:'d4', topic:'Dauerformen', type:'quiz', q:'Kaltkammer-Druckguss wird typischerweise verwendet für …', options:['Aluminiumlegierungen','Wachs','Sinterpulver','Styropor'], correct:0, explain:'Aluminium hat eine höhere Schmelztemperatur und wird typischerweise im Kaltkammerverfahren verarbeitet.'},
+  {id:'d5', topic:'Dauerformen', type:'card', q:'Typische Nachteile des Druckgusses?', a:'Begrenztes Stückgewicht, mittlere Bauteilgröße, gleichmäßige Wanddicken nötig, Porositätsgefahr durch hohe Füllgeschwindigkeit.'},
+  {id:'d6', topic:'Dauerformen', type:'card', q:'Welche drei Varianten des Kokillengießens gibt es?', a:'Schwerkraftkokillenguss, Niederdruckkokillenguss und Gegendruckkokillenguss.'},
+  {id:'d7', topic:'Dauerformen', type:'quiz', q:'Warum ist Niederdruck-Kokillenguss gut für Alufelgen geeignet?', options:['Sehr hohe Schnittgeschwindigkeit','Turbulenzarme Füllung und dichteres Gefüge','Weil keine Form benötigt wird','Weil nur Styropor verwendet wird'], correct:1, explain:'Die Schmelze steigt unter geringem Druck ruhig in die Kokille. Das ergibt gute Qualität.'},
+  {id:'d8', topic:'Dauerformen', type:'card', q:'Was ist der Vorteil des Gegendruckgießens?', a:'Höherer Speisungsdruck, dadurch porenärmeres und dichteres Gefüge.'},
+  {id:'d9', topic:'Dauerformen', type:'card', q:'Wofür eignet sich Schleudergießen besonders?', a:'Rotationssymmetrische, oft dickwandige Bauteile wie Rohre oder Buchsen.'},
+  {id:'d10', topic:'Dauerformen', type:'card', q:'Vorteile des Stranggießens?', a:'Wenige Arbeitsgänge, einheitliche Qualität, direkte Weiterverarbeitung und geringer Ausschuss.'},
+  {id:'d11', topic:'Dauerformen', type:'card', q:'Was ist Squeeze Casting?', a:'Turbulenzarme Befüllung, danach hoher Nachdruck während der Erstarrung. Ergebnis: sehr dichtes, porenarmes Gefüge.'},
+  {id:'d12', topic:'Dauerformen', type:'card', q:'Was ist Liquid Forging?', a:'Kombination aus Kokillengießen und Pressen. Schmelze erstarrt unter Druck, wodurch ein sehr dichtes Gefüge entsteht.'},
+
+  {id:'pm1', topic:'Pulvermetallurgie', type:'card', q:'Ablauf der Pulvermetallurgie?', a:'Pulver herstellen, Pulver behandeln/mischen, Pressen, Sintern, ggf. Nachbehandeln.'},
+  {id:'pm2', topic:'Pulvermetallurgie', type:'quiz', q:'Wann ist Pulvermetallurgie besonders sinnvoll?', options:['Wenn definierte Porosität gewünscht ist','Wenn extrem große Bauteile hergestellt werden','Wenn ein flüssiger Guss ohne Form erfolgen soll','Wenn keine Werkzeuge vorhanden sind'], correct:0, explain:'Typische Anwendungen sind z. B. Filter oder selbstschmierende Gleitlager.'},
+  {id:'pm3', topic:'Pulvermetallurgie', type:'card', q:'Welche drei Sinterarten sind wichtig?', a:'Festphasensintern, Flüssigphasensintern und Reaktionssintern.'},
+  {id:'pm4', topic:'Pulvermetallurgie', type:'card', q:'Nachteil der Pulvermetallurgie?', a:'Eher einfache Geometrien, begrenzte Bauteilgröße, Werkzeugkosten und Dichte-/Festigkeitsgrenzen.'},
+  {id:'pm5', topic:'Pulvermetallurgie', type:'quiz', q:'Was passiert beim Festphasensintern?', options:['Mindestens eine Komponente schmilzt vollständig','Verfestigung unterhalb des Schmelzpunktes durch Diffusion','Das Werkstück wird gegossen','Das Modell verdampft'], correct:1, explain:'Beim Festphasensintern findet die Verbindung der Pulverteilchen durch Diffusion statt.'},
+
+  {id:'u1', topic:'Umformen', type:'card', q:'Was bleibt beim Umformen konstant?', a:'Volumen, Masse und Zusammenhalt des Werkstoffes.'},
+  {id:'u2', topic:'Umformen', type:'quiz', q:'Positive Formänderung bedeutet …', options:['Stauchung','Dehnung','Sintern','Schrumpfung'], correct:1, explain:'Positiv bedeutet Dehnung, negativ bedeutet Stauchung.'},
+  {id:'u3', topic:'Umformen', type:'card', q:'Warum nutzt man den logarithmischen Umformgrad φ?', a:'Weil er bei mehrstufigen Prozessen addierbar ist.'},
+  {id:'u4', topic:'Umformen', type:'card', q:'Formel für den logarithmischen Umformgrad?', a:'φ = ln(x₁ / x₀)'},
+  {id:'u5', topic:'Umformen', type:'quiz', q:'Was ist Kaltverfestigung?', options:['Werkstoff wird durch plastische Verformung fester und härter','Werkstoff schmilzt','Werkstoff wird durch Gießen spröde','Werkstoff wird porös'], correct:0, explain:'Versetzungen behindern sich gegenseitig. Dadurch steigen Festigkeit und Härte.'},
+  {id:'u6', topic:'Umformen', type:'card', q:'Was ist Fließspannung?', a:'Wahre Spannung, die nötig ist, um eine dauerhafte plastische Formänderung hervorzurufen.'},
+  {id:'u7', topic:'Umformen', type:'card', q:'Unterschied Warmumformen und Kaltumformen?', a:'Kaltumformen unterhalb, Warmumformen oberhalb der Rekristallisationstemperatur. Bei Warmumformung entsteht kaum Kaltverfestigung.'},
+
+  {id:'b1', topic:'Bauteiltrainer', type:'part', q:'Großes Gussteil mit komplexen Hohlräumen, geringe Stückzahl.', solution:'Sandguss', explain:'Verlorene Sandform ist günstig bei kleinen Stückzahlen und komplexen Geometrien. Kerne ermöglichen Hohlräume.'},
+  {id:'b2', topic:'Bauteiltrainer', type:'part', q:'Alufelge, hohe Qualität, mittlere bis große Stückzahl, dichtes Gefüge.', solution:'Niederdruck-Kokillenguss', explain:'Turbulenzarme Formfüllung und Erstarrung unter Druck erzeugen gute Oberflächen und ein dichtes Gefüge.'},
+  {id:'b3', topic:'Bauteiltrainer', type:'part', q:'Dünnwandiges Zinkgehäuse in sehr großer Stückzahl.', solution:'Warmkammer-Druckguss', explain:'Zink eignet sich für Warmkammerdruckguss. Sehr kurze Zykluszeit und gute Genauigkeit.'},
+  {id:'b4', topic:'Bauteiltrainer', type:'part', q:'Dickwandiges Rohr oder Buchse mit rotationssymmetrischer Form.', solution:'Schleudergießen', explain:'Die Zentrifugalkraft erzeugt ein dichtes, lunkerarmes Gefüge. Schlacke wandert nach innen.'},
+  {id:'b5', topic:'Bauteiltrainer', type:'part', q:'Sehr komplexes kleines Präzisionsteil mit hoher Genauigkeit.', solution:'Feingießen', explain:'Verlorenes Wachsmodell und keramische Form ermöglichen hohe Genauigkeit und komplexe Geometrien.'},
+  {id:'b6', topic:'Bauteiltrainer', type:'part', q:'Selbstschmierendes Lager mit gewünschter Porosität.', solution:'Pulvermetallurgie', explain:'Sinterteile können gezielt porös hergestellt und anschließend getränkt werden.'},
+  {id:'b7', topic:'Bauteiltrainer', type:'part', q:'Komplexes Gussstück mit Hinterschneidungen, keine Kerne erwünscht.', solution:'Vollformgießen', explain:'Styropormodell verdampft beim Guss. Komplexität und Hinterschneidungen sind gut möglich.'},
+  {id:'b8', topic:'Bauteiltrainer', type:'part', q:'Endloser Stahlstrang/Bramme als Halbzeug für Weiterverarbeitung.', solution:'Stranggießen', explain:'Stranggießen eignet sich für kontinuierliche Halbzeugherstellung mit gleichmäßiger Qualität.'}
+];
+
+const CALC_TASKS = [
+  {id:'c1', topic:'Rechnen', type:'calc', title:'Umformgrad Stauchung', make:()=>({x0:30,x1:15, answer:Math.log(15/30), unit:'', question:'Ein Werkstück wird von 30 mm auf 15 mm gestaucht. Berechne φ = ln(x1/x0).', tolerance:0.01, explain:'φ = ln(15/30) = ln(0,5) = -0,693. Negativ = Stauchung.'})},
+  {id:'c2', topic:'Rechnen', type:'calc', title:'Mehrstufige Umformung', make:()=>({answer:Math.log(25/30)+Math.log(15/25), unit:'', question:'Mehrstufig: 30 mm → 25 mm → 15 mm. Berechne φges.', tolerance:0.01, explain:'φges = ln(25/30)+ln(15/25)=ln(15/30)= -0,693. Logarithmische Umformgrade dürfen addiert werden.'})},
+  {id:'c3', topic:'Rechnen', type:'calc', title:'Volumenkonstanz', make:()=>({answer:60, unit:'mm', question:'Rechteckquerschnitt: h0=30 mm, b0=20 mm, l0=100 mm. Nach dem Umformen: h1=10 mm, b1=20 mm. Berechne l1.', tolerance:0.1, explain:'V bleibt konstant: 30·20·100 = 10·20·l1 → l1 = 300 mm. Achtung: In der Aufgabe steht h1=10 und b1=20, daher l1 = 300 mm.', overrideAnswer:300})},
+  {id:'c4', topic:'Rechnen', type:'calc', title:'Dichte Pulverpressen', make:()=>({answer:3.25, unit:'', question:'Pulver hat ρ=2000 kg/m³, fertiges Sinterteil ρ=6500 kg/m³. Berechne das Verdichtungsverhältnis.', tolerance:0.01, explain:'x = 6500 / 2000 = 3,25.'})}
+];

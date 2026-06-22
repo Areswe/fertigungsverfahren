@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fertigungsverfahren Klausurtrainer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Klausurtrainer</p>
+      <h1>Fertigungsverfahren</h1>
+      <p class="subtitle">Karteikarten · Quiz · Bauteiltrainer · Rechentrainer</p>
+    </div>
+    <div class="progress-card">
+      <span id="progressPercent">0%</span>
+      <small>Lernfortschritt</small>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <button data-mode="cards" class="active">Karteikarten</button>
+      <button data-mode="quiz">Quiz</button>
+      <button data-mode="parts">Bauteile</button>
+      <button data-mode="calc">Rechnen</button>
+      <button data-mode="exam">Prüfung</button>
+    </section>
+
+    <section class="filters">
+      <label for="topicFilter">Thema</label>
+      <select id="topicFilter"></select>
+      <button id="resetProgress" class="ghost">Fortschritt zurücksetzen</button>
+    </section>
+
+    <section id="app" class="card"></section>
+  </main>
+
+  <footer>
+    <p>Offline lauffähig. Fortschritt wird im Browser gespeichert.</p>
+  </footer>
+
+  <script src="fragen.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
